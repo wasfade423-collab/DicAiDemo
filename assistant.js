@@ -151,6 +151,19 @@
       if (expanded.normalized.includes('mise a niveau') && doc.chunk.id === 'mise-a-niveau') score += 8;
       if (expanded.normalized.includes('mise a niveau') && doc.chunk.id === 'ia') score -= 6;
       if (/\bdebutants?\b/.test(expanded.normalized) && doc.chunk.id === 'faq-beginner') score += 8;
+      if (/\b(genie logiciel|laravel|react native|fullstack)\b/.test(expanded.normalized) && doc.chunk.topic === 'genie') score += 8;
+      if (/\b(english tech lab|tech english|anglais)\b/.test(expanded.normalized) && doc.chunk.topic === 'english') score += 8;
+      if (/\b(6 axes|six axes|axes)\b/.test(expanded.normalized) && doc.chunk.id === 'axes') score += 8;
+      if (/\b(dic ai|projet dic ai)\b/.test(expanded.normalized) && doc.chunk.id === 'dic-ai-project') score += 7;
+      if (/\bprojet dic ai\b|\bavance le projet\b|\bcomment avance\b/.test(expanded.normalized) && doc.chunk.id === 'dicai') score -= 8;
+      if (/\b(devlab|miabe|csctf|soracert|liste officielle|hackathons officiels)\b/.test(expanded.normalized) && doc.chunk.id === 'hackathons-officiels') score += 8;
+      if (/\b(hackathon ia|hackerlab)\b/.test(expanded.normalized) && /\b2026\b/.test(expanded.normalized) && doc.chunk.id === 'asin') score += 10;
+      if (/\bepitnet\b/.test(expanded.normalized) && doc.chunk.id === 'results') score += 10;
+      if (/\bdic challenge\b/.test(expanded.normalized) && doc.chunk.id === 'dic-challenge') score += 12;
+      const poleTopics = { cyber: 'cyber', ia: 'ia', robotique: 'robotique', genie: 'genie', english: 'english' };
+      Object.entries(poleTopics).forEach(([intent, topic]) => {
+        if (intents.includes(intent) && doc.chunk.topic !== topic && ['cyber', 'ia', 'robotique', 'genie', 'english'].includes(doc.chunk.topic)) score -= 5;
+      });
       if (followup && lastAssistant?.chunkIds?.includes(doc.chunk.id)) score += 2.8;
       if (followup && lastAssistant?.topic && doc.chunk.topic === lastAssistant.topic) score += 1.6;
       if (context.role === 'executive' && doc.chunk.id === 'documents') score += intents.includes('documents') ? 0.6 : 0;
@@ -263,7 +276,7 @@
       }
     }
 
-    const clubHints = ['dic', 'club', 'insti', 'lokossa', 'pole', 'atelier', 'cyber', 'robot', 'ia', 'membre', 'adhesion', 'wit', 'hackathon', 'ctf', 'assistant'];
+    const clubHints = ['dic', 'club', 'insti', 'lokossa', 'pole', 'atelier', 'cyber', 'robot', 'ia', 'membre', 'adhesion', 'wit', 'hackathon', 'ctf', 'assistant', 'genie', 'anglais', 'english', 'axes', 'preparation', 'rag'];
     const hasClubHint = analysis.expanded.tokens.some(token => clubHints.includes(token) || token.startsWith('robot') || token.startsWith('cyber'));
     const selected = pickChunks(analysis.ranked, analysis.intents);
     if (!selected.length || (!analysis.intents.length && !hasClubHint && (analysis.ranked[0]?.score || 0) < 4.2)) {

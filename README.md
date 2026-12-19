@@ -24,7 +24,7 @@ node tests/assistant.test.js
 
 DIC AI répond en français, sans clé API et sans serveur. Le moteur local combine :
 
-- une base de connaissances du club (identité, mission, ateliers, pôles, adhésion, règles, bureau, WIT, palmarès, contacts publics) ;
+- une base de connaissances du club (identité officielle, 6 axes, programmes Préparation / Cyber / IA / Robotique / Génie Logiciel, English Tech Lab, règlement, Conseil exécutif, hackathons, projet DIC AI, palmarès, contacts publics) ;
 - normalisation des accents, synonymes et correction approximative des fautes ;
 - recherche hybride de type BM25 + intentions + mémoire de conversation ;
 - réponses structurées, citations et questions de suivi.
