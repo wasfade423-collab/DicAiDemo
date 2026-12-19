@@ -1,5 +1,6 @@
 (() => {
-  const KEYS = { user: 'dic-ai-preview-user-v3', theme: 'dic-ai-preview-theme-v2', docs: 'dic-ai-preview-docs-v2' };
+  const KEYS = { user: 'dic-ai-preview-user-v3', theme: 'dic-ai-preview-theme-v2', docs: 'dic-ai-preview-docs-v3' };
+  const OFFICIAL_CORPUS_COUNT = 72;
   const demoUsers = {
     'dossa emmanuel': { id: 'dossa emmanuel', name: 'DOSSA Emmanuel', password: '1234', role: 'member', title: 'Membre', initial: 'D' },
     'sossa victoire': { id: 'sossa victoire', name: 'SOSSA Victoire', password: '4321', role: 'executive', title: 'Conseil exécutif', initial: 'S' },
@@ -9,10 +10,18 @@
     'sossa victoire': { conduct: 7, conductMax: 10, monthlyPoints: 115, rank: 2, cohortSize: 18, pole: 'Pôle du membre connecté', period: 'Mois en cours' },
   };
   const baseDocs = [
-    { name: 'Presentation_Digital_Innovation_Club.pdf', size: '1,8 Mo', pages: 8, topic: 'Mission du club' },
-    { name: 'Guide_des_poles_DIC.pdf', size: '940 Ko', pages: 12, topic: 'IA, cybersécurité et robotique' },
-    { name: 'Reglement_et_fonctionnement.pdf', size: '620 Ko', pages: 6, topic: 'Organisation du club' },
-    { name: 'FAQ_nouveaux_membres.pdf', size: '420 Ko', pages: 4, topic: 'Adhésion et activités' },
+    { name: 'Presentation_DIC.pdf', size: 'Officiel', pages: 7, topic: 'Identité, vision, mission et 6 axes' },
+    { name: 'Roles_et_attentes_conseil_executif.pdf', size: 'Officiel', pages: 1, topic: 'Conseil exécutif et chefs de pôle' },
+    { name: 'Responsabilites.pdf', size: 'Officiel', pages: 10, topic: 'Rôles et devoirs des membres' },
+    { name: 'Liste_Hackathons.pdf', size: 'Officiel', pages: 1, topic: 'Hackathon IA, DevLab, HackerLab, MIABE' },
+    { name: 'Compte_rendu_Conseil_Executif_2026-10.pdf', size: 'Officiel', pages: 3, topic: 'Règlement intérieur et programme 2026-2027' },
+    { name: 'Preparation_Programme_Complet.pdf', size: 'Officiel', pages: 8, topic: 'Pôle Préparation · 17 semaines' },
+    { name: 'Cybersecurite_Niveaux_1_a_5.pdf', size: 'Officiel', pages: 12, topic: '5 niveaux · 44 semaines · cellules CTF' },
+    { name: 'IA_Cohortes_et_projets.pdf', size: 'Officiel', pages: 10, topic: 'Python, Kaggle et projets Data Science' },
+    { name: 'Robotique_Cours_projets_organisation.pdf', size: 'Officiel', pages: 14, topic: '7 niveaux · 13 projets · Wokwi' },
+    { name: 'Genie_Logiciel_Organisation.pdf', size: 'Officiel', pages: 3, topic: 'Atelier complémentaire · 3 niveaux' },
+    { name: 'English_Tech_Lab_Program.pdf', size: 'Officiel', pages: 12, topic: 'Programme complémentaire · 12 séances' },
+    { name: 'Rapports_seances_2026.pdf', size: 'Officiel', pages: 41, topic: 'Séances IA, cyber, robotique, préparation' },
   ];
   const opportunities = [
     { title: 'Hackathon IA 2026', source: 'ASIN', category: 'Hackathon', place: 'Cotonou · format hybride', dates: '20–22 janvier 2027', deadline: '12 janvier 2027', status: 'Inscriptions ouvertes', description: 'Rencontre dédiée à l’intelligence artificielle et aux solutions numériques pour les communautés locales.', tone: 'blue' },
@@ -21,13 +30,18 @@
     { title: 'Compétition robotique inter-écoles', source: 'Celtis', category: 'Robotique', place: 'Lokossa', dates: '8 février 2027', deadline: '2 février 2027', status: 'À venir', description: 'Rencontre consacrée à la robotique et aux systèmes embarqués pour les clubs étudiants.', tone: 'gold' },
   ];
   const scenarios = [
-    { title: 'Missions du club', text: 'Demander les objectifs et les activités du DIC.', prompt: 'Quelles sont les missions du DIC ?', expected: 'Réponse synthétique et références documentaires.' },
-    { title: 'Découvrir les pôles', text: 'Explorer les domaines IA, cybersécurité et robotique.', prompt: 'Quels sont les pôles du club ?', expected: 'Présentation des trois pôles.' },
-    { title: 'Veille ASIN', text: 'Interroger l’assistant sur le Hackathon IA 2026.', prompt: 'L’ASIN a-t-elle annoncé son Hackathon IA 2026 ?', expected: 'Réponse avec date et statut affichés dans l’aperçu.' },
-    { title: 'Formation', text: 'Rechercher un atelier technologique à venir.', prompt: 'Quelles formations sont proposées ?', expected: 'Mise en avant de l’atelier Cloud & DevOps.' },
+    { title: 'Missions et 6 axes', text: 'Demander la mission officielle et les six axes du DIC.', prompt: 'Quels sont les 6 axes du DIC ?', expected: 'Les 6 axes officiels, de la formation à l’encadrement collectif.' },
+    { title: 'Les 4 pôles', text: 'Présenter le pôle Préparation et les 3 pôles de spécialisation.', prompt: 'Quels sont les pôles du club ?', expected: '4 pôles : Préparation, IA, Robotique et Cybersécurité.' },
+    { title: 'Préparation 17 semaines', text: 'Expliquer le programme du pôle Préparation.', prompt: 'Combien de temps dure la préparation ?', expected: '17 semaines : socle, rotations et orientation.' },
+    { title: 'Cybersécurité 5 niveaux', text: 'Détailler le parcours cyber officiel.', prompt: 'Quels sont les 5 niveaux de cybersécurité ?', expected: 'OverTheWire, picoCTF, PortSwigger, Root-Me et Hack The Box.' },
+    { title: 'Robotique 7 niveaux', text: 'Présenter le parcours robotique et ses projets.', prompt: 'Combien de niveaux et de semaines en robotique ?', expected: '7 niveaux sur 13 semaines, puis 13 projets.' },
+    { title: 'Règlement intérieur', text: 'Interroger les règles officielles du club.', prompt: 'Quelles sont les règles du club ?', expected: '3 absences, moyenne 15/20 et retard de 5 minutes.' },
+    { title: 'Conseil exécutif', text: 'Retrouver les rôles officiels du bureau.', prompt: 'Quels sont les rôles du Conseil exécutif ?', expected: 'Superviseur, président, vice-président et chefs de pôle.' },
+    { title: 'Hackathons officiels', text: 'Lister les compétitions suivies par le DIC.', prompt: 'Quels hackathons officiels le DIC suit-il ?', expected: 'Hackathon IA, DevLab, HackerLab et MIABE.' },
+    { title: 'Projet DIC AI', text: 'Retracer l’historique du projet assistant.', prompt: 'Comment avance le projet DIC AI ?', expected: 'Séances de novembre-décembre 2026 : RAG, FastAPI, Whisper.' },
     { title: 'Question hors corpus', text: 'Vérifier la réponse quand l’information n’est pas disponible.', prompt: 'Quel est le numéro de téléphone du président ?', expected: 'L’assistant indique qu’il ne dispose pas de cette information.' },
     { title: 'Accès aux documents', text: 'Vérifier la différence de droits entre les deux profils.', action: 'documents', expected: 'Gestion documentaire visible pour le Conseil exécutif.' },
-    { title: 'Parcours vocal', text: 'Préremplir une question puis écouter une réponse.', prompt: 'Quels sont les prochains événements ?', voice: true, expected: 'Question vocale illustrée et lecture via le navigateur.' },
+    { title: 'Parcours vocal', text: 'Préremplir une question puis écouter une réponse.', prompt: 'Quels sont les 4 pôles du DIC ?', voice: true, expected: 'Question vocale illustrée et lecture via le navigateur.' },
     { title: 'Recherche et filtres', text: 'Filtrer les opportunités par catégorie ou mot-clé.', action: 'opportunities', expected: 'Les résultats se mettent à jour selon les filtres.' },
     { title: 'Conduite et scoring', text: 'Voir son alerte de conduite et son rang mensuel personnel.', action: 'tracking', expected: 'Le membre ne voit que ses propres points et son rang.' },
   ];
@@ -146,7 +160,8 @@
     $('#pageLabel').textContent = pageTitles[state.page];
     setTheme(state.theme);
     pageRoot.innerHTML = state.page === 'assistant' ? assistantPage() : state.page === 'opportunities' ? opportunitiesPage() : state.page === 'documents' ? documentsPage() : state.page === 'tracking' ? trackingPage() : scenariosPage();
-    if (state.page === 'assistant' && demoUsers[state.userId]) $('.dashboard-grid', pageRoot).insertAdjacentHTML('beforebegin', trackingSummary());
+    pageRoot.classList.toggle('assistant-page', state.page === 'assistant');
+    if (state.page === 'assistant' && demoUsers[state.userId]) $('.dashboard-grid', pageRoot).insertAdjacentHTML('afterend', trackingSummary());
     bindPage();
     renderWidget();
   }
@@ -172,9 +187,9 @@
     const action = `<button class="button" data-nav="scenarios">${icon('i-check')} Parcours guidé</button>`;
     const user = currentRole();
     const hello = user.name === 'Se connecter' ? 'Bonjour, prêt à explorer le DIC ?' : `Bonjour ${esc(user.name)}.`;
-    const tailored = user.title === 'Conseil exécutif' ? 'Je peux t’aider à retrouver une information du club, repérer une opportunité ou gérer le corpus documentaire.' : 'Je peux t’aider à découvrir le club, ses pôles et les opportunités qui peuvent t’intéresser.';
-    const transcript = state.messages.length ? state.messages.map(fullMessage).join('') : `<div class="welcome"><div class="welcome-mark">${icon('i-spark')}</div><h2>${hello}</h2><p>${tailored} Dis-moi ce que tu recherches et je t’oriente.</p><div class="prompt-list"><button class="prompt-chip" data-prompt="Quelles sont les missions du DIC ?">Les missions du club</button><button class="prompt-chip" data-prompt="Quels sont les pôles du club ?">Les pôles du DIC</button><button class="prompt-chip" data-prompt="L’ASIN a-t-elle annoncé son Hackathon IA 2026 ?">Hackathon IA 2026</button></div></div>`;
-    return `${heading('ASSISTANT DU DIGITAL INNOVATION CLUB','Une question, un point de départ.','Explore les connaissances du club et les opportunités à suivre.',action)}<div class="metrics">${metric('Documents disponibles',state.docs.length,'Corpus documentaire', 'i-file')}${metric('Opportunités à découvrir',opportunities.length,'Événements et formations','i-calendar')}${metric('Domaines du club','03','IA · cybersécurité · robotique','i-grid')}</div><div class="dashboard-grid"><section class="card"><div class="card-header"><div><h2>Assistant DIC AI</h2><p>Club · projets · opportunités</p></div><div class="status-inline"><i class="status-dot"></i>Disponible</div></div><div class="chat-scroll" id="fullChat">${transcript}</div><form class="chat-compose" id="fullChatForm"><div class="compose-box"><textarea id="fullChatInput" maxlength="1000" rows="2" placeholder="Pose ta question sur le DIC…" aria-label="Ta question"></textarea><div class="voice-transcription" id="voiceTranscription" hidden><span class="voice-live-dot"></span><span id="voiceStatus">En attente de la voix…</span><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><div class="compose-actions"><div class="compose-tools"><button class="text-tool" type="button" id="voiceButton" aria-pressed="false">${icon('i-mic')} Parler</button><button class="text-tool" type="button" id="speakButton">${icon('i-volume')} Écouter la réponse</button></div><button class="send-button">Envoyer ${icon('i-send')}</button></div></div><div class="compose-footnote">Utilise « Parler » pour dicter, relis la transcription, puis envoie ta question. L’écoute de la réponse utilise la voix du navigateur.</div></form></section><aside class="side-column"><section class="card"><div class="card-header"><h3>Opportunités à suivre</h3><button class="button quiet small" data-nav="opportunities">Tout voir ${icon('i-chevron')}</button></div><div class="card-body">${opportunities.slice(0,3).map(miniOpportunity).join('')}</div></section><section class="card"><div class="card-header"><h3>Explore le club</h3></div><div class="card-body activity-list"><div class="activity-row"><span class="activity-number">01</span><span>Découvre les pôles d’expertise.<small>Intelligence artificielle, cybersécurité, robotique</small></span></div><div class="activity-row"><span class="activity-number">02</span><span>Repère les occasions de participer.<small>Challenges, formations et événements</small></span></div><div class="activity-row"><span class="activity-number">03</span><span>Prépare ton prochain projet.<small>Ateliers et partage de compétences</small></span></div></div></section></aside></div>`;
+    const tailored = user.title === 'Conseil exécutif' ? 'Je peux t’aider à retrouver une information du club, expliquer le parcours des membres ou gérer le corpus documentaire.' : 'Je peux t’aider à découvrir le DIC, ses ateliers, son palmarès et les opportunités de la démo.';
+    const transcript = state.messages.length ? state.messages.map(fullMessage).join('') : `<div class="welcome"><div class="welcome-mark">${icon('i-spark')}</div><h2>${hello}</h2><p>${tailored} Dis-moi ce que tu recherches et je t’oriente.</p><div class="prompt-list"><button class="prompt-chip" data-prompt="Quels sont les 6 axes du DIC ?">Les 6 axes</button><button class="prompt-chip" data-prompt="Quels sont les pôles du club ?">Les 4 pôles</button><button class="prompt-chip" data-prompt="Quelles sont les règles du club ?">Règlement</button><button class="prompt-chip" data-prompt="Comment avance le projet DIC AI ?">Projet DIC AI</button></div></div>`;
+    return `${heading('ASSISTANT DU DIGITAL INNOVATION CLUB','Une question, un point de départ.','Interroge DIC AI sur les 4 pôles, les programmes officiels et le règlement du club.',action)}<div class="dashboard-grid"><section class="card"><div class="card-header"><div><h2>Assistant DIC AI</h2><p>4 pôles · programmes · règlement · projet DIC AI</p></div><div class="status-inline"><i class="status-dot"></i>Disponible</div></div><div class="chat-scroll" id="fullChat">${transcript}</div><form class="chat-compose" id="fullChatForm"><div class="compose-box"><textarea id="fullChatInput" maxlength="1000" rows="2" placeholder="Pose ta question sur le DIC…" aria-label="Ta question"></textarea><div class="voice-transcription" id="voiceTranscription" hidden><span class="voice-live-dot"></span><span id="voiceStatus">En attente de la voix…</span><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><div class="compose-actions"><div class="compose-tools"><button class="text-tool" type="button" id="voiceButton" aria-pressed="false">${icon('i-mic')} Parler</button><button class="text-tool" type="button" id="speakButton">${icon('i-volume')} Écouter la réponse</button></div><button class="send-button">Envoyer ${icon('i-send')}</button></div></div><div class="compose-footnote">Utilise « Parler » pour dicter, relis la transcription, puis envoie ta question. L’écoute de la réponse utilise la voix du navigateur.</div></form></section><aside class="side-column"><section class="card"><div class="card-header"><h3>Opportunités à suivre</h3><button class="button quiet small" data-nav="opportunities">Tout voir ${icon('i-chevron')}</button></div><div class="card-body">${opportunities.slice(0,3).map(miniOpportunity).join('')}</div></section><section class="card"><div class="card-header"><h3>Explore le club</h3></div><div class="card-body activity-list"><div class="activity-row"><span class="activity-number">01</span><span>Pôle Préparation.<small>17 semaines avant de choisir une spécialisation</small></span></div><div class="activity-row"><span class="activity-number">02</span><span>3 pôles de spécialisation.<small>IA, Robotique, Cybersécurité</small></span></div><div class="activity-row"><span class="activity-number">03</span><span>Programmes complémentaires.<small>Génie Logiciel et English Tech Lab</small></span></div></div></section></aside></div>`;
   }
   function miniOpportunity(item) {
     return `<div class="opportunity-mini"><div class="mini-title-row"><span class="mini-title">${esc(item.title)}</span><span class="tag ${item.tone === 'gold' ? 'gold' : ''}">${esc(item.category)}</span></div><div class="mini-meta"><span>${esc(item.source)}</span><span>·</span><span>${esc(item.dates)}</span></div></div>`;
@@ -182,55 +197,52 @@
   function fullMessage(message) {
     const face = message.role === 'user' ? esc(currentRole().initial) : icon('i-spark');
     const citations = message.citations?.length ? `<div class="citation-row">${message.citations.map(citation => `<span class="citation">${esc(citation)}</span>`).join('')}</div>` : '';
+    const followups = message.role === 'assistant' && message.followups?.length ? `<div class="followup-row">${message.followups.map(item => `<button class="followup-chip" data-prompt="${esc(item)}">${esc(item)}</button>`).join('')}</div>` : '';
     const author = message.role === 'user' ? currentRole().name : 'DIC AI · ton assistant du club';
-    return `<div class="chat-message ${message.role === 'user' ? 'user' : ''}"><span class="chat-face">${face}</span><div class="chat-message-body"><div class="chat-bubble">${message.html}</div>${citations}<div class="chat-meta">${message.time} · ${esc(author)}</div></div></div>`;
+    return `<div class="chat-message ${message.role === 'user' ? 'user' : ''}"><span class="chat-face">${face}</span><div class="chat-message-body"><div class="chat-bubble">${message.html}</div>${citations}${followups}<div class="chat-meta">${message.time} · ${esc(author)}</div></div></div>`;
   }
-  function answerFor(question) {
-    const q = question.toLowerCase();
-    if (/mission|objectif|but du club|que fait le dic/.test(q)) return {
-      html: '<p>Le <b>Digital Innovation Club</b> rassemble des étudiants autour de l’innovation numérique. Il encourage l’apprentissage par la pratique, la réalisation de projets et la participation à des challenges.</p><p>Ses trois domaines sont l’<b>intelligence artificielle</b>, la <b>cybersécurité</b> et la <b>robotique et les systèmes embarqués</b>.</p>',
-      citations: ['Présentation du DIC · p. 2', 'FAQ nouveaux membres · p. 1'],
-    };
-    if (/pôle|pole|domaines|spécialit|specialit/.test(q)) return {
-      html: '<p>Le club s’organise autour de trois pôles :</p><p><b>Intelligence artificielle</b> — apprentissage automatique, traitement des données et modèles.<br><b>Cybersécurité</b> — analyse de vulnérabilités, sécurité applicative et CTF.<br><b>Robotique et systèmes embarqués</b> — capteurs, électronique et programmation de systèmes physiques.</p>',
-      citations: ['Guide des pôles DIC · p. 3–7'],
-    };
-    if (/asin|hackathon|concours|événement|evenement|inscription|formation|opportunit/.test(q)) {
-      const event = opportunities[0];
-      return {
-        html: `<p>La veille affiche <b>${esc(event.title)}</b>, avec les dates du <b>${esc(event.dates)}</b> et une clôture des inscriptions indiquée au <b>${esc(event.deadline)}</b>.</p><p>Dans cet aperçu local, il s’agit d’un exemple de présentation. Vérifie l’annonce auprès de l’organisme avant de prendre une décision.</p>`,
-        citations: [`Veille · ${esc(event.source)}`, 'Calendrier · exemple'],
-      };
-    }
-    if (/document|pdf|ajouter|mettre à jour|mettre a jour/.test(q)) return {
-      html: state.role === 'executive' ? '<p>Tu peux consulter et gérer le corpus dans <b>Documents du club</b>. L’espace de gestion est réservé au Conseil exécutif.</p>' : '<p>La gestion du corpus documentaire est réservée aux membres du Conseil exécutif. Tu peux toutefois consulter les informations du club et les opportunités depuis les autres espaces.</p>',
-      citations: ['Documents du club'],
-    };
-    if (/voix|parler|audio|transcri/.test(q)) return {
-      html: '<p>Tu peux dicter une question dans l’aperçu et écouter une réponse grâce aux fonctions vocales disponibles dans ton navigateur.</p>',
-      citations: ['Fonctions vocales'],
-    };
+  function assistantContext(history) {
+    const user = demoUsers[state.userId];
     return {
-      html: '<p>Je n’ai pas trouvé cette information dans les éléments disponibles ici. Tu peux m’interroger sur les missions du DIC, les pôles du club ou les opportunités affichées dans la veille.</p>',
-      citations: [],
+      role: user ? user.role : 'visitor',
+      userName: user ? user.name : '',
+      activity: memberActivity[state.userId] || null,
+      history: history || [],
     };
+  }
+  function answerFor(question, history) {
+    if (!window.DicAssistant) {
+      return { html: '<p>L’assistant local n’a pas pu être chargé. Recharge la page puis réessaie.</p>', citations: [], followups: [] };
+    }
+    return window.DicAssistant.answer(question, assistantContext(history));
   }
   function timestamp() { return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
-  function addAnswer(target, question) {
-    const answer = personalizeAnswer(answerFor(question));
-    target.push({ role: 'assistant', html: answer.html, citations: answer.citations, time: timestamp() });
+  async function resolveAnswer(question, history) {
+    if (window.DicAssistant?.answerAsync) return window.DicAssistant.answerAsync(question, assistantContext(history));
+    return answerFor(question, history);
+  }
+  async function addAnswer(target, question) {
+    const history = target.filter(message => message.role === 'user' || message.role === 'assistant').map(message => ({
+      role: message.role,
+      question: message.role === 'user' ? message.raw || '' : '',
+      html: message.html,
+      chunkIds: message.chunkIds || [],
+      topic: message.topic || '',
+    }));
+    const answer = personalizeAnswer(await resolveAnswer(question, history));
+    target.push({ role: 'assistant', html: answer.html, citations: answer.citations, followups: answer.followups || [], chunkIds: answer.chunkIds || [], topic: answer.topic || '', time: timestamp() });
   }
   function submitFullChat() {
     const input = $('#fullChatInput');
     const question = input.value.trim();
     if (!question) return;
-    state.messages.push({ role: 'user', html: esc(question), time: timestamp() });
+    state.messages.push({ role: 'user', html: esc(question), raw: question, time: timestamp() });
     input.value = '';
     renderAssistantOnly();
     const area = $('#fullChat');
     area.insertAdjacentHTML('beforeend', `<div class="chat-message" id="typingRow"><span class="chat-face">${icon('i-spark')}</span><div class="chat-bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>`);
     area.scrollTop = area.scrollHeight;
-    window.setTimeout(() => { addAnswer(state.messages, question); renderAssistantOnly(); }, 480);
+    window.setTimeout(async () => { await addAnswer(state.messages, question); renderAssistantOnly(); }, 480);
   }
   function renderAssistantOnly() {
     const inputValue = $('#fullChatInput')?.value || '';
@@ -240,29 +252,30 @@
     const input = $('#fullChatInput');
     input.value = inputValue;
     area.scrollTop = area.scrollHeight;
+    $$('.followup-chip', area).forEach(button => button.addEventListener('click', () => { $('#fullChatInput').value = button.dataset.prompt; submitFullChat(); }));
   }
   function opportunitiesPage() {
     const categories = ['Toutes', ...new Set(opportunities.map(item => item.category))];
     const results = opportunities.filter(item => (state.category === 'Toutes' || item.category === state.category) && `${item.title} ${item.source} ${item.description}`.toLowerCase().includes(state.opportunityQuery.toLowerCase()));
     const cards = results.length ? results.map((item, index) => `<article class="card opportunity-card"><div class="mini-title-row"><span class="tag ${item.tone === 'gold' ? 'gold' : ''}">${esc(item.category)}</span><span class="status-inline"><i class="status-dot"></i>${esc(item.status)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="opportunity-details"><span>${icon('i-map')} ${esc(item.place)}</span><span>${icon('i-clock')} ${esc(item.dates)}</span><span>Limite ${esc(item.deadline)}</span></div><div class="opportunity-foot"><span class="opportunity-source">${esc(item.source)}</span><button class="detail-button" data-event="${index}">Voir le détail</button></div></article>`).join('') : '<div class="empty-state"><b>Aucun résultat</b>Essaie un autre mot-clé ou une autre catégorie.</div>';
-    return `${heading('VEILLE TECHNOLOGIQUE','Les opportunités à saisir.','Hackathons, concours, formations et rendez-vous pour la communauté DIC.',`<span class="section-label">${opportunities.length} opportunités</span>`)}<section class="card watch-workflow"><div class="watch-workflow-head"><div><div class="eyebrow">PARCOURS DE VEILLE</div><h2>Comment une opportunité est repérée</h2><p>Rejoue les étapes avec les données d’exemple de la démo.</p></div><button class="button primary" id="runWatchDemo">${icon('i-search')} Lancer une veille d’exemple</button></div><div class="watch-stages"><div class="watch-stage"><span>01</span><b>Sources suivies</b><small>ASIN · MTN Bénin · Celtis · GDG Bénin</small></div><div class="watch-stage"><span>02</span><b>Informations extraites</b><small>Titre · dates · lieu · échéance</small></div><div class="watch-stage"><span>03</span><b>Résultats consultables</b><small>Recherche · filtres · fiche détail</small></div></div><div class="watch-run-status" id="watchRunStatus" aria-live="polite">Données d’exemple préchargées · aucun site externe n’est interrogé.</div></section><div class="search-tools"><label class="search-field">${icon('i-search')}<input type="search" id="opportunitySearch" placeholder="Rechercher une opportunité…" value="${esc(state.opportunityQuery)}"></label><select id="categorySelect" class="select-field" aria-label="Filtrer par catégorie">${categories.map(category => `<option ${category === state.category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><button class="button" id="clearSearch">Réinitialiser</button></div><div class="opportunity-grid">${cards}</div>`;
+    return `${heading('VEILLE TECHNOLOGIQUE','Les opportunités à saisir.','Exemples de hackathons, concours et formations pour illustrer la veille DIC. Ces annonces de la démo sont fictives.',`<span class="section-label">${opportunities.length} opportunités d’exemple</span>`)}<section class="card watch-workflow"><div class="watch-workflow-head"><div><div class="eyebrow">PARCOURS DE VEILLE</div><h2>Comment une opportunité est repérée</h2><p>Rejoue les étapes avec les données d’exemple de la démo.</p></div><button class="button primary" id="runWatchDemo">${icon('i-search')} Lancer une veille d’exemple</button></div><div class="watch-stages"><div class="watch-stage"><span>01</span><b>Sources suivies</b><small>ASIN · MTN Bénin · Celtis · GDG Bénin</small></div><div class="watch-stage"><span>02</span><b>Informations extraites</b><small>Titre · dates · lieu · échéance</small></div><div class="watch-stage"><span>03</span><b>Résultats consultables</b><small>Recherche · filtres · fiche détail</small></div></div><div class="watch-run-status" id="watchRunStatus" aria-live="polite">Données d’exemple préchargées · aucun site externe n’est interrogé.</div></section><div class="search-tools"><label class="search-field">${icon('i-search')}<input type="search" id="opportunitySearch" placeholder="Rechercher une opportunité…" value="${esc(state.opportunityQuery)}"></label><select id="categorySelect" class="select-field" aria-label="Filtrer par catégorie">${categories.map(category => `<option ${category === state.category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><button class="button" id="clearSearch">Réinitialiser</button></div><div class="opportunity-grid">${cards}</div>`;
   }
   function documentsPage() {
     if (state.role !== 'executive') return `${heading('ESPACE RÉSERVÉ','Accès au corpus documentaire.','La gestion des documents est réservée aux membres du Conseil exécutif.')}<section class="card card-body"><div class="role-access"><b>Accès restreint</b><br>Connecte-toi avec le profil Conseil exécutif pour ajouter ou retirer des documents.</div><button class="button primary" id="chooseExecutive" style="margin-top:13px">Choisir le profil exécutif</button></section>`;
-    return `${heading('ESPACE DU CONSEIL EXÉCUTIF','Corpus documentaire.','Gère les documents mis à disposition de l’assistant.',`<button class="button primary" id="addPdfButton">${icon('i-plus')} Ajouter un document</button>`)}<div class="metrics">${metric('Documents',state.docs.length,'Fichiers dans le corpus','i-file')}${metric('Traitement','Automatique','Extraction et découpage','i-spark')}${metric('Espace','Conseil exécutif','Gestion du corpus','i-shield')}</div><div class="document-layout"><section class="card"><div class="card-header"><div><h2>Documents du club</h2><p>Fichiers ajoutés au corpus documentaire</p></div><span class="status-inline"><i class="status-dot"></i>Corpus disponible</span></div><div class="card-body"><label class="drop-area" id="dropArea" for="pdfInput">${icon('i-upload')}<b>Déposer un PDF ou parcourir les fichiers</b><small>PDF · sélection locale pour l’aperçu</small></label><div class="document-list" id="documentList">${state.docs.length ? state.docs.map((doc, index) => documentRow(doc, index)).join('') : '<div class="empty-state"><b>Aucun document</b>Ajoute un PDF pour le voir apparaître dans cette liste.</div>'}</div></div></section><aside class="side-column"><section class="card"><div class="card-header"><h3>Étapes de traitement</h3></div><div class="card-body doc-process"><div class="process-item"><span class="process-step">01</span><span>Ajouter le document<small>Sélectionner le PDF depuis ton appareil</small></span></div><div class="process-item"><span class="process-step">02</span><span>Extraire le contenu<small>Récupérer le texte et les pages</small></span></div><div class="process-item"><span class="process-step">03</span><span>Indexer les passages<small>Rendre le document consultable par DIC AI</small></span></div><div class="role-access"><b>Profil Conseil exécutif</b><br>Les membres et visiteurs consultent les espaces publics, sans accès aux commandes de gestion.</div></div></section></aside></div>`;
+    return `${heading('ESPACE DU CONSEIL EXÉCUTIF','Corpus documentaire.','Les 72 documents officiels du DIC alimentent déjà l’assistant. Cette vue en présente les familles principales.',`<button class="button primary" id="addPdfButton">${icon('i-plus')} Ajouter un document</button>`)}<div class="metrics">${metric('Documents',OFFICIAL_CORPUS_COUNT,'Corpus officiel intégré','i-file')}${metric('Familles',state.docs.length,'Présentation, pôles, séances','i-spark')}${metric('Espace','Conseil exécutif','Gestion du corpus','i-shield')}</div><div class="document-layout"><section class="card"><div class="card-header"><div><h2>Documents du club</h2><p>Familles du corpus officiel utilisées par DIC AI</p></div><span class="status-inline"><i class="status-dot"></i>Corpus disponible</span></div><div class="card-body"><label class="drop-area" id="dropArea" for="pdfInput">${icon('i-upload')}<b>Déposer un PDF ou parcourir les fichiers</b><small>PDF · sélection locale pour l’aperçu</small></label><div class="document-list" id="documentList">${state.docs.length ? state.docs.map((doc, index) => documentRow(doc, index)).join('') : '<div class="empty-state"><b>Aucun document</b>Ajoute un PDF pour le voir apparaître dans cette liste.</div>'}</div></div></section><aside class="side-column"><section class="card"><div class="card-header"><h3>Étapes de traitement</h3></div><div class="card-body doc-process"><div class="process-item"><span class="process-step">01</span><span>Ajouter le document<small>Sélectionner le PDF depuis ton appareil</small></span></div><div class="process-item"><span class="process-step">02</span><span>Extraire le contenu<small>Récupérer le texte et les pages</small></span></div><div class="process-item"><span class="process-step">03</span><span>Indexer les passages<small>Rendre le document consultable par DIC AI</small></span></div><div class="role-access"><b>Profil Conseil exécutif</b><br>Les membres et visiteurs consultent les espaces publics, sans accès aux commandes de gestion.</div></div></section></aside></div>`;
   }
   function documentRow(doc, index) {
     return `<div class="document-row"><span class="pdf-mark">PDF</span><span class="document-copy"><span class="document-name">${esc(doc.name)}</span><span class="document-meta">${esc(doc.topic || 'Document ajouté')} · ${esc(doc.pages || '—')} pages · ${esc(doc.size || '—')}</span></span><span class="document-indexed">Présent</span><button class="remove-document" data-remove="${index}" aria-label="Retirer ${esc(doc.name)}" title="Retirer le document">${icon('i-close')}</button></div>`;
   }
   function scenariosPage() {
-    return `${heading('PARCOURS DE PRÉSENTATION','Les usages de DIC AI.','Huit exemples pour parcourir l’assistant, la veille et les espaces du club.')}<div class="scenario-grid">${scenarios.map((scenario, index) => `<article class="card scenario-card"><div class="scenario-header"><span class="scenario-number">ÉTAPE ${String(index + 1).padStart(2, '0')}</span>${icon(index === 5 ? 'i-shield' : 'i-check')}</div><h3>${esc(scenario.title)}</h3><p>${esc(scenario.text)}</p><button class="button small" data-scenario="${index}">${scenario.action ? 'Ouvrir l’espace' : 'Lancer cet exemple'} ${icon('i-chevron')}</button><div class="scenario-expected">${esc(scenario.expected)}</div></article>`).join('')}</div>`;
+    return `${heading('PARCOURS DE PRÉSENTATION','Les usages de DIC AI.',`${scenarios.length} exemples pour parcourir l’assistant, les 4 pôles et les espaces du club.`)}<div class="scenario-grid">${scenarios.map((scenario, index) => `<article class="card scenario-card"><div class="scenario-header"><span class="scenario-number">ÉTAPE ${String(index + 1).padStart(2, '0')}</span>${icon(scenario.action === 'documents' ? 'i-shield' : 'i-check')}</div><h3>${esc(scenario.title)}</h3><p>${esc(scenario.text)}</p><button class="button small" data-scenario="${index}">${scenario.action ? 'Ouvrir l’espace' : 'Lancer cet exemple'} ${icon('i-chevron')}</button><div class="scenario-expected">${esc(scenario.expected)}</div></article>`).join('')}</div>`;
   }
   function bindPage() {
     $$('[data-nav]', pageRoot).forEach(button => button.addEventListener('click', () => navigate(button.dataset.nav)));
     if (state.page === 'assistant') {
       $('#fullChatForm').addEventListener('submit', event => { event.preventDefault(); submitFullChat(); });
       $('#fullChatInput').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); submitFullChat(); } });
-      $$('.prompt-chip').forEach(button => button.addEventListener('click', () => { $('#fullChatInput').value = button.dataset.prompt; submitFullChat(); }));
+      $$('.prompt-chip, .followup-chip').forEach(button => button.addEventListener('click', () => { $('#fullChatInput').value = button.dataset.prompt; submitFullChat(); }));
       $('#voiceButton').addEventListener('click', toggleVoiceRecognition);
       $('#speakButton').addEventListener('click', speakLatest);
     }
@@ -407,7 +420,7 @@
     submitFullChat();
     if (scenario.voice) toast('Exemple vocal prêt. Utilise « Écouter » pour entendre la réponse.');
   }
-  function widgetGreeting() { const user = demoUsers[state.userId]; const hello = user ? `Bonjour ${esc(user.name)}. Je suis là pour t’aider à avancer.` : 'Bonjour. Je peux t’aider sur le DIC et les opportunités.'; return `<div class="widget-start">${hello}<div class="widget-prompts"><button data-widget-prompt="Quelles sont les missions du DIC ?">Missions</button><button data-widget-prompt="Quels sont les pôles du club ?">Pôles</button></div></div>`; }
+  function widgetGreeting() { const user = demoUsers[state.userId]; const hello = user ? `Bonjour ${esc(user.name)}. Je suis là pour t’aider à avancer.` : 'Bonjour. Je peux t’aider sur le DIC, ses ateliers et son palmarès.'; return `<div class="widget-start">${hello}<div class="widget-prompts"><button data-widget-prompt="Quelles sont les missions du DIC ?">Missions</button><button data-widget-prompt="Quels sont les pôles du club ?">Pôles</button><button data-widget-prompt="Comment rejoindre le DIC ?">Adhésion</button></div></div>`; }
   function renderWidgetMessages() {
     const area = $('#widgetMessages');
     if (!area) return;
@@ -425,9 +438,14 @@
   function sendWidget(question) {
     const text = question.trim();
     if (!text) return;
-    state.miniMessages.push({ role: 'user', html: esc(text) });
+    state.miniMessages.push({ role: 'user', html: esc(text), raw: text });
     renderWidgetMessages();
-    window.setTimeout(() => { const answer = personalizeAnswer(answerFor(text)); state.miniMessages.push({ role: 'assistant', html: answer.html.replace(/<\/?p>/g, ''), citations: answer.citations }); renderWidgetMessages(); }, 450);
+    window.setTimeout(async () => {
+      const history = state.miniMessages.map(message => ({ role: message.role, question: message.raw || '', html: message.html, chunkIds: message.chunkIds || [], topic: message.topic || '' }));
+      const answer = personalizeAnswer(await resolveAnswer(text, history));
+      state.miniMessages.push({ role: 'assistant', html: answer.html.replace(/<\/?p>/g, ' '), citations: answer.citations, chunkIds: answer.chunkIds || [], topic: answer.topic || '' });
+      renderWidgetMessages();
+    }, 450);
   }
   function speakLatest() {
     const latest = [...state.messages].reverse().find(message => message.role === 'assistant');
