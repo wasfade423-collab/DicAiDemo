@@ -12,7 +12,8 @@ function ask(question, context) {
 const cases = [
   { q: 'Quelles sont les missions du DIC ?', must: ['compétences', 'projets', 'vision'] },
   { q: 'c est quoi le dic', must: ['digital innovation club', 'insti', 'lokossa'] },
-  { q: 'Quels sont les poles du club ?', must: ['intelligence artificielle', 'cybersécurité', 'robotique'] },
+  { q: 'Quels sont les poles du club ?', must: ['4 pôles', 'préparation', 'intelligence artificielle', 'cybersécurité', 'robotique'] },
+  { q: 'Quels sont les 4 pôles du DIC ?', must: ['4 pôles', 'préparation', 'ia', 'robotique', 'cybersécurité'] },
   { q: 'parle moi de la cybersecuritee', must: ['44 semaines', 'ctf', 'overthewire'] },
   { q: 'comment marche la robotik', must: ['wokwi', '7 niveaux', '13 projets'] },
   { q: 'C’est quoi la mise à niveau ?', must: ['17 semaines', 'socle', 'orientation'] },
@@ -23,7 +24,7 @@ const cases = [
   { q: 'C’est quoi WIT ?', must: ['women in technology', 'fidélia'] },
   { q: 'Parle-moi du Datatour 2026', must: ['revealdata', '2e', 'mobile money'] },
   { q: 'Quels résultats le DIC a-t-il obtenus ?', must: ['datatour', 'geneb', 'epitnet'] },
-  { q: 'Quelles formations sont proposées ?', must: ['mise à niveau', 'cybersécurité', 'robotique'] },
+  { q: 'Quelles formations sont proposées ?', must: ['préparation', 'cybersécurité', 'robotique'] },
   { q: 'L’ASIN a-t-elle annoncé son Hackathon IA 2026 ?', must: ['hackerlab', 'exemple'], mustNot: ['doriane assogba'] },
   { q: 'Que fait-on en mise à niveau pour l’IA ?', must: ['17 semaines', 'pandas'] },
   { q: 'Quels sont les prochains événements ?', must: ['hackathon', 'exemple'] },
@@ -117,8 +118,32 @@ try {
   console.error('FAIL tracking', plain(tracking.html));
 }
 
+const scenarioPrompts = [
+  ['Quels sont les 6 axes du DIC ?', ['6 axes', 'tutorat']],
+  ['Quels sont les pôles du club ?', ['4 pôles', 'préparation']],
+  ['Combien de temps dure la préparation ?', ['17 semaines']],
+  ['Quels sont les 5 niveaux de cybersécurité ?', ['overthewire', 'hack the box']],
+  ['Combien de niveaux et de semaines en robotique ?', ['7 niveaux', '13 semaines']],
+  ['Quelles sont les règles du club ?', ['trois absences', '15/20']],
+  ['Quels sont les rôles du Conseil exécutif ?', ['konnon', 'amoussou']],
+  ['Quels hackathons officiels le DIC suit-il ?', ['devlab', 'hackerlab']],
+  ['Comment avance le projet DIC AI ?', ['rag', 'fastapi']],
+  ['Quel est le numéro de téléphone du président ?', ['pas cette information']],
+  ['Quels sont les 4 pôles du DIC ?', ['4 pôles', 'préparation']],
+];
+for (const [question, must] of scenarioPrompts) {
+  const text = plain(ask(question).html);
+  try {
+    must.forEach(snippet => assert.ok(text.includes(snippet.toLowerCase()), `scenario ${question} :: missing "${snippet}" in "${text}"`));
+    console.log('OK   scenario', question);
+  } catch (error) {
+    failed += 1;
+    console.error('FAIL', error.message);
+  }
+}
+
 if (failed) {
   console.error(`\n${failed} test(s) en échec`);
   process.exit(1);
 }
-console.log(`\n${cases.length + 4} vérifications réussies`);
+console.log(`\n${cases.length + 4 + scenarioPrompts.length} vérifications réussies`);
