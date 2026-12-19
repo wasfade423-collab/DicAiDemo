@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>DIC AI — Digital Innovation Club</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M8 16h8"/><circle cx="12" cy="3" r="1"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#assistant" aria-label="DIC AI accueil"><img class="brand-logo" src="assets/dic-logo.jpg" alt="Digital Innovation Club — Learn. Build. Innovate."></a>
+      <div class="nav-caption">ESPACE</div>
+      <nav class="primary-nav" id="primaryNav" aria-label="Navigation principale"></nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-note"><span class="status-dot"></span><span><b>Plateforme du club</b><small>Assistant & opportunités</small></span></div>
+        <button class="profile-switch" id="profileSwitch" aria-haspopup="dialog">
+          <span class="avatar" id="profileAvatar">V</span>
+          <span class="profile-copy"><b id="profileName">Visiteur</b><small id="profileRole">Accès découverte</small></span>
+          <svg class="icon"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Ouvrir la navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>DIC AI</span><svg class="icon"><use href="#i-chevron"/></svg><b id="pageLabel">Assistant</b></div>
+        <div class="topbar-actions">
+          <span class="preview-label" title="Prototype local avec contenu d’exemple">Aperçu</span>
+          <button class="icon-button theme-button" id="themeToggle" aria-label="Activer le thème sombre" title="Changer de thème"><svg class="icon" id="themeIcon"><use href="#i-moon"/></svg></button>
+          <button class="account-button" id="accountButton"><span class="avatar small" id="topAvatar">V</span><span id="topAccountName">Visiteur</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+        </div>
+      </header>
+      <section class="page-content" id="pageRoot"></section>
+    </main>
+  </div>
+
+  <aside class="mini-assistant" id="assistantWidget" aria-label="Assistant DIC AI">
+    <section class="widget-panel" id="widgetPanel" hidden>
+      <header class="widget-head"><span class="widget-brand"><span class="widget-mark"><svg class="icon"><use href="#i-spark"/></svg></span><span><b>DIC AI</b><small>Assistant du club</small></span></span><button class="icon-button compact" id="closeWidget" aria-label="Fermer l’assistant"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <div class="widget-messages" id="widgetMessages"></div>
+      <form class="widget-compose" id="widgetForm"><input id="widgetInput" maxlength="500" autocomplete="off" placeholder="Pose ta question…" aria-label="Question pour DIC AI"><button class="send-button" aria-label="Envoyer"><svg class="icon"><use href="#i-send"/></svg></button></form>
+      <div class="widget-foot">Aperçu local · réponses d’exemple</div>
+    </section>
+    <button class="widget-launcher" id="widgetLauncher" aria-expanded="false"><span class="launcher-icon"><svg class="icon"><use href="#i-spark"/></svg></span><span>Besoin d’aide ? <b>Demander à DIC AI</b></span><span class="launcher-arrow"><svg class="icon"><use href="#i-chevron"/></svg></span></button>
+  </aside>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <section class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <button class="icon-button modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="modal-eyebrow">Espace membre</div><h2 id="profileModalTitle">Connexion à DIC AI</h2><p class="modal-intro">Connecte-toi avec l’un des comptes de présentation pour accéder aux espaces correspondant à son profil.</p>
+      <form id="loginForm" class="login-form">
+        <label for="loginName">Nom complet</label><input id="loginName" name="username" autocomplete="username" placeholder="Ex. DOSSA Emmanuel" required>
+        <label for="loginPassword">Mot de passe</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Saisis ton mot de passe" required>
+        <p class="login-error" id="loginError" aria-live="polite" hidden></p>
+        <button class="button primary login-submit" type="submit">Se connecter</button>
+      </form>
+      <div class="demo-accounts"><b>Comptes de présentation</b><div><span>DOSSA Emmanuel · Membre</span><code>1234</code></div><div><span>SOSSA Victoire · Conseil exécutif</span><code>4321</code></div></div>
+      <button class="logout-button" id="logoutButton" hidden>Se déconnecter</button>
+      <div class="modal-footnote"><svg class="icon"><use href="#i-lock"/></svg>Comptes de démonstration locaux, sans authentification serveur.</div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="eventModal" hidden><section class="modal event-modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle"><button class="icon-button modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button><div id="eventModalContent"></div></section></div>
+  <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
